@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Abdul Rahaman | Electrical Engineering Consultant</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        accent: {
+                            DEFAULT: '#0F766E', // Refined Deep Teal / Pine
+                            hover: '#115E59',
+                            light: '#F0FDFA'
+                        },
+                        surface: {
+                            50: '#F8F9FA',
+                            100: '#F1F3F5',
+                            200: '#E9ECEF',
+                        },
+                        ink: {
+                            light: '#495057',
+                            DEFAULT: '#212529',
+                            dark: '#121416'
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 22s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --mouse-x: 50%;
+            --mouse-y: 30%;
+        }
+
+        body {
+            background-color: #F8F9FA;
+            color: #212529;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Interactive Spotlight Grid */
+        .interactive-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(33, 37, 41, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(33, 37, 41, 0.04) 1px, transparent 1px);
+        }
+
+        @media (min-width: 768px) {
+            .interactive-grid {
+                background-size: 50px 50px;
+            }
+        }
+
+        .interactive-grid::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                700px circle at var(--mouse-x) var(--mouse-y), 
+                rgba(15, 118, 110, 0.09), 
+                transparent 50%
+            );
+            transition: background 0.1s ease;
+        }
+
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Smooth Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px) scale(0.98);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+
+        /* Bento Hover Effects */
+        .bento-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        @media (hover: hover) {
+            .bento-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 20px 35px rgba(0,0,0,0.05);
+                border-color: rgba(15, 118, 110, 0.35);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #ced4da; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #adb5bd; }
+    </style>
+</head>
+<body class="selection:bg-accent selection:text-white">
+
+    <!-- The Interactive Grid Background -->
+    <div class="interactive-grid" id="grid-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-3 sm:py-4 top-0 inset-x-0" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="glass-panel rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between shadow-sm">
+                <!-- Brand / Tagline -->
+                <div class="flex items-center cursor-pointer max-w-[70%] sm:max-w-none" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                    <span class="font-serif font-black uppercase text-xs sm:text-sm text-ink-dark tracking-tight truncate sm:whitespace-normal">
+                        Precision in design, Excellence in execution.
+                    </span>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="#about" class="text-ink-light hover:text-accent font-medium text-sm transition-colors">Philosophy</a>
+                    <a href="#expertise" class="text-ink-light hover:text-accent font-medium text-sm transition-colors">Expertise</a>
+                    <a href="#stack" class="text-ink-light hover:text-accent font-medium text-sm transition-colors">Stack</a>
+                </div>
+                
+                <div class="hidden md:block">
+                    <a href="#contact" class="bg-ink-dark text-white hover:bg-accent px-5 py-2.5 rounded-full text-sm font-semibold transition-colors duration-300 inline-block shadow-sm">
+                        Let's Connect
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="md:hidden text-ink-dark p-2 -mr-1 focus:outline-none flex items-center justify-center">
+                    <i id="menu-icon" class="fa-solid fa-bars text-lg sm:text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-16 sm:top-20 left-4 right-4 glass-panel rounded-2xl p-4 flex flex-col space-y-1 shadow-2xl border border-white/80 transition-all duration-200">
+            <a href="#about" class="mobile-nav-link text-ink hover:text-accent px-4 py-3 font-semibold rounded-xl hover:bg-surface-100 transition-colors">Philosophy</a>
+            <a href="#expertise" class="mobile-nav-link text-ink hover:text-accent px-4 py-3 font-semibold rounded-xl hover:bg-surface-100 transition-colors">Expertise</a>
+            <a href="#stack" class="mobile-nav-link text-ink hover:text-accent px-4 py-3 font-semibold rounded-xl hover:bg-surface-100 transition-colors">Stack</a>
+            <a href="#contact" class="mobile-nav-link bg-accent text-white px-4 py-3 font-semibold rounded-xl text-center mt-2 shadow-sm">Let's Connect</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center pt-28 sm:pt-36 pb-14 sm:pb-20" id="home">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Main Typography -->
+                <div class="lg:col-span-8 reveal active">
+                    <h2 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-black text-ink-dark tracking-tight mb-2 uppercase break-words">
+                        ABDUL RAHAMAN
+                    </h2>
+                    <div class="w-14 sm:w-16 h-1.5 bg-accent rounded-full mt-3 mb-5"></div>
+                    
+                    <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-[3.8rem] font-sans font-extrabold tracking-tight leading-[1.15] text-ink-light mb-6">
+                        Bridging the gap between <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-ink-dark via-ink to-ink-light">theory & hardware.</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg md:text-xl text-ink-light font-medium leading-relaxed mb-8 sm:mb-10 max-w-2xl">
+                        I am an independent Electrical Engineering Consultant specializing in transforming complex conceptual requirements into highly optimized, production ready systems.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="magnetic-btn w-full sm:w-auto text-center justify-center bg-accent text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold text-base sm:text-lg hover:bg-accent-hover transition-colors shadow-lg shadow-accent/20 flex items-center gap-3">
+                            Discuss a Project <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Floating Stats Card -->
+                <div class="lg:col-span-4 reveal delay-100 w-full">
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl relative overflow-hidden group shadow-lg border border-white/60 max-w-md mx-auto lg:max-w-none">
+                        <!-- Decorative gradient blob -->
+                        <div class="absolute -top-10 -right-10 w-36 h-36 bg-accent/10 rounded-full blur-2xl"></div>
+                        
+                        <div class="relative z-10 space-y-6 sm:space-y-8">
+                            <div>
+                                <div class="flex items-baseline gap-1 mb-1">
+                                    <span class="text-5xl sm:text-6xl font-extrabold text-ink-dark counter" data-target="300">0</span>
+                                    <span class="text-3xl sm:text-4xl font-bold text-accent">+</span>
+                                </div>
+                                <p class="font-mono text-xs sm:text-sm text-ink-light uppercase tracking-wider font-semibold">Projects Delivered</p>
+                            </div>
+                            
+                            <div class="w-full h-px bg-surface-200"></div>
+                            
+                            <div>
+                                <div class="flex items-baseline gap-1 mb-1">
+                                    <span class="text-5xl sm:text-6xl font-extrabold text-ink-dark counter" data-target="15">0</span>
+                                </div>
+                                <p class="font-mono text-xs sm:text-sm text-ink-light uppercase tracking-wider font-semibold">Currently in Process</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-14 sm:py-24 relative z-10" id="about">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="bg-ink-dark text-white rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-12 md:p-16 lg:p-20 shadow-2xl reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-14 lg:gap-16">
+                    <div>
+                        <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4 sm:mb-6">
+                            Where engineering budgets bleed, <span class="text-teal-400">I provide clarity.</span>
+                        </h2>
+                    </div>
+                    
+                    <div class="space-y-4 sm:space-y-6 text-base sm:text-lg text-surface-100 font-light leading-relaxed">
+                        <p>
+                            I partner with hardware startups, R&D teams, and enterprise engineering departments to deliver end-to-end design, high-fidelity dynamic modeling, and rigorous system optimization. 
+                        </p>
+                        <p>
+                            Whether developing next generation <strong class="text-white font-semibold">EV powertrains</strong> or scaling <strong class="text-white font-semibold">renewable smart grids</strong>, I provide the specialized simulation needed to validate designs before heavy capital is deployed into prototyping.
+                        </p>
+                        <p>
+                            By leveraging advanced Hardware-in-the-Loop (HIL) testing and transient simulation, I help teams identify edge case failures, optimize power electronics, and validate controls securely in a virtual environment. Risk mitigated. Time-to-market accelerated.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section class="py-14 sm:py-24" id="expertise">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            
+            <div class="mb-10 sm:mb-14 reveal">
+                <p class="font-mono text-accent text-xs sm:text-sm font-bold mb-2 uppercase tracking-widest">Domain Specialties</p>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-ink-dark tracking-tight">Architecting the future.</h2>
+            </div>
+
+            <!-- Bento Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                
+                <!-- Bento Item 1: Large Feature -->
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl bento-card reveal md:col-span-2 lg:col-span-2 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-48 sm:w-64 h-48 sm:h-64 bg-accent/5 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+                    <div class="mb-6 relative z-10">
+                        <div class="w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-white flex items-center justify-center text-accent text-xl sm:text-2xl shadow-sm mb-5">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-ink-dark mb-3">Power Electronics</h3>
+                        <p class="text-ink-light text-sm sm:text-base leading-relaxed">Precision design and optimization of high-power Inverters, Converters (DC-DC, AC-DC), and advanced switching topologies to maximize efficiency and thermal performance.</p>
+                    </div>
+                </div>
+
+                <!-- Bento Item 2: EVs -->
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl bento-card reveal delay-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-ink-dark text-xl shadow-sm mb-5">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink-dark mb-2">EVs & Drives</h3>
+                        <p class="text-ink-light text-sm leading-relaxed">Next generation powertrains, motor control algorithms, and battery management systems (BMS).</p>
+                    </div>
+                </div>
+
+                <!-- Bento Item 3: Renewables -->
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl bento-card reveal delay-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-ink-dark text-xl shadow-sm mb-5">
+                            <i class="fa-solid fa-solar-panel"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink-dark mb-2">Renewable & ESS</h3>
+                        <p class="text-ink-light text-sm leading-relaxed">Seamless integration of solar/wind renewables and high-capacity Energy Storage Systems.</p>
+                    </div>
+                </div>
+
+                <!-- Bento Item 4: Smart Grids -->
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl bento-card reveal delay-200 md:col-span-2 lg:col-span-2 flex flex-col justify-center relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+                        <div class="w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-ink-dark flex-shrink-0 flex items-center justify-center text-white text-xl shadow-sm">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-ink-dark mb-1.5">Smart Grids & Microgrids</h3>
+                            <p class="text-ink-light text-sm leading-relaxed">Scaling complex vehicle-to-grid (V2G) networks and designing highly resilient decentralized power distribution frameworks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Item 5: Controls -->
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl bento-card reveal delay-200 md:col-span-2 lg:col-span-3 flex flex-col justify-between">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-white flex-shrink-0 flex items-center justify-center text-ink-dark text-xl shadow-sm">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-ink-dark mb-1">Control Systems & Feedback</h3>
+                            <p class="text-ink-light text-sm leading-relaxed">Architecting robust feedback loops, state-space estimation, AI-Driven power controls, and modernizing legacy industrial systems.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Stack Section -->
+    <section class="py-14 sm:py-24 overflow-hidden" id="stack">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-8 sm:mb-12 reveal">
+            <p class="font-mono text-accent text-xs sm:text-sm font-bold mb-2 uppercase tracking-widest">Infrastructure</p>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-ink-dark tracking-tight">Software & Simulation</h2>
+        </div>
+
+        <!-- Infinite Seamless Marquee -->
+        <div class="relative w-full flex overflow-x-hidden bg-white border-y border-surface-200 py-4 sm:py-6 mb-12 sm:mb-16 shadow-sm reveal select-none">
+            <div class="flex shrink-0 min-w-full items-center justify-around gap-8 sm:gap-14 px-4 animate-marquee">
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">MATLAB</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">Simulink</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">Simscape</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">Proteus</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">LTSpice</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">QSpice</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">GNU Octave</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">OpenModelica</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">Scilab</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">PowerWorld</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">PSS/E</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">kiCad</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">TinkerCad</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+            </div>
+            <!-- Duplicate for loop -->
+            <div aria-hidden="true" class="flex shrink-0 min-w-full items-center justify-around gap-8 sm:gap-14 px-4 animate-marquee">
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">MATLAB</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">Simulink</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">Simscape</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">Proteus</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">LTSpice</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">QSpice</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">GNU Octave</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">OpenModelica</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">Scilab</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">PowerWorld</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">PSS/E</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">kiCad</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+                <span class="text-2xl sm:text-4xl font-extrabold text-ink-dark/70">TinkerCad</span>
+                <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent/40"></div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- List 1 -->
+                <div class="glass-panel p-6 sm:p-8 rounded-2xl reveal">
+                    <h4 class="font-bold text-lg sm:text-xl text-ink-dark mb-4 sm:mb-6 flex items-center gap-3">
+                        <div class="w-2 h-2 bg-accent rounded-full"></div> Primary
+                    </h4>
+                    <ul class="space-y-3 font-mono text-ink text-sm">
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>MATLAB</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>Simulink</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>Simscape</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>GNU Octave</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                    </ul>
+                </div>
+                <!-- List 2 -->
+                <div class="glass-panel p-6 sm:p-8 rounded-2xl reveal delay-100">
+                    <h4 class="font-bold text-lg sm:text-xl text-ink-dark mb-4 sm:mb-6 flex items-center gap-3">
+                        <div class="w-2 h-2 bg-accent rounded-full"></div> Circuit Simulation
+                    </h4>
+                    <ul class="space-y-3 font-mono text-ink text-sm">
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>LTSpice</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>QSpice</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>Proteus</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>OpenModelica</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>Scilab</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                    </ul>
+                </div>
+                <!-- List 3 -->
+                <div class="glass-panel p-6 sm:p-8 rounded-2xl reveal delay-200 sm:col-span-2 md:col-span-1">
+                    <h4 class="font-bold text-lg sm:text-xl text-ink-dark mb-4 sm:mb-6 flex items-center gap-3">
+                        <div class="w-2 h-2 bg-accent rounded-full"></div> Grid & Power Systems
+                    </h4>
+                    <ul class="space-y-3 font-mono text-ink text-sm">
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>PowerWorld</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>PSS/E</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                    </ul>
+                </div>
+                <!-- List 4 -->
+                <div class="glass-panel p-6 sm:p-8 rounded-2xl reveal delay-200 sm:col-span-2 md:col-span-1">
+                    <h4 class="font-bold text-lg sm:text-xl text-ink-dark mb-4 sm:mb-6 flex items-center gap-3">
+                        <div class="w-2 h-2 bg-accent rounded-full"></div> Circuit Design
+                    </h4>
+                    <ul class="space-y-3 font-mono text-ink text-sm">
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>KiCad</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                        <li class="flex justify-between items-center border-b border-surface-200 pb-2"><span>TinkerCad</span> <i class="fa-solid fa-check text-accent text-xs"></i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 sm:py-28 relative z-10" id="contact">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="bg-white rounded-3xl sm:rounded-[3rem] p-6 sm:p-14 md:p-20 text-center shadow-xl border border-surface-200 reveal relative overflow-hidden">
+                <!-- Ambient circles -->
+                <div class="absolute -top-24 -left-24 w-48 sm:w-64 h-48 sm:h-64 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -right-24 w-48 sm:w-64 h-48 sm:h-64 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 sm:mb-6 text-ink-dark tracking-tight">Ready to collaborate?</h2>
+                    <p class="text-ink-light text-base sm:text-lg md:text-xl mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed">
+                        I am actively taking on freelance clients and contract projects. If your team needs complete, end-to-end technical solutions from a dedicated independent engineer, let's talk.
+                    </p>
+
+                    <div class="w-full flex flex-col items-center">
+                        <a href="mailto:abdulrahaman.freelance@gmail.com" target="_blank" rel="noopener noreferrer" class="magnetic-btn group relative inline-flex items-center justify-center gap-3 px-5 sm:px-10 py-4 sm:py-5 bg-ink-dark text-white rounded-full overflow-hidden transition-all hover:shadow-2xl hover:shadow-ink-dark/20 w-full max-w-sm sm:max-w-none sm:w-auto">
+                            <!-- Background color reveal on hover -->
+                            <div class="absolute inset-0 bg-accent translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
+                            
+                            <span class="relative z-10 font-mono font-bold text-xs sm:text-sm md:text-base break-all">abdulrahaman.freelance@gmail.com</span>
+                            <i class="relative z-10 fa-solid fa-envelope text-sm sm:text-base transition-transform group-hover:scale-110"></i>
+                        </a>
+                        <p class="mt-4 sm:mt-6 text-xs sm:text-sm text-ink-light font-medium px-2">Direct message for freelance, collaborations, or full time opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 sm:py-10 border-t border-surface-200 bg-surface-50 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex justify-center items-center">
+            <p class="text-ink-light text-xs sm:text-sm font-medium text-center">
+                &copy; <span id="year"></span> Abdul Rahaman. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Set dynamic current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Responsive Mobile Menu Handler
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            if (isHidden) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Close mobile menu on outside click
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+                toggleMenu();
+            }
+        });
+
+        // Interactive Spotlight Mouse Grid (Laptops / Desktops with Pointer)
+        const gridBg = document.getElementById('grid-bg');
+        if (window.matchMedia('(pointer: fine)').matches) {
+            window.addEventListener('mousemove', (e) => {
+                gridBg.style.setProperty('--mouse-x', `${e.clientX}px`);
+                gridBg.style.setProperty('--mouse-y', `${e.clientY}px`);
+            });
+        }
+
+        // Magnetic Button Effect (Only enabled for devices with hover support to prevent mobile touch sticking)
+        if (window.matchMedia('(hover: hover)').matches) {
+            const magneticBtns = document.querySelectorAll('.magnetic-btn');
+            magneticBtns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = `translate(0px, 0px)`;
+                });
+            });
+        }
+
+        // Scroll Reveal Animation (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Animated Counters
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    let count = 0;
+                    const step = Math.max(1, Math.ceil(target / 60));
+
+                    const interval = setInterval(() => {
+                        count += step;
+                        if (count >= target) {
+                            counter.innerText = target;
+                            clearInterval(interval);
+                        } else {
+                            counter.innerText = count;
+                        }
+                    }, 20);
+
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.4 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+    </script>
+</body>
+</html>
