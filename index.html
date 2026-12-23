@@ -736,7 +736,7 @@
                         I am actively taking on freelance clients and contract projects. If your team needs complete, end-to-end technical solutions from a dedicated independent engineer, let's talk.
                     </p>
                     <div class="w-full flex flex-col items-center">
-                        <a href="mailto:contact@abdulrahaman.me" target="_blank" rel="noopener noreferrer" class="magnetic-btn group relative inline-flex items-center justify-center gap-3 px-5 sm:px-10 py-4 sm:py-5 bg-ink-dark text-white rounded-full overflow-hidden transition-all hover:shadow-2xl hover:shadow-ink-dark/20 w-full max-w-sm sm:max-w-none sm:w-auto">
+                        <a href="mailto:contact@abdulrahaman.me" class="magnetic-btn group relative inline-flex items-center justify-center gap-3 px-5 sm:px-10 py-4 sm:py-5 bg-ink-dark text-white rounded-full overflow-hidden transition-all hover:shadow-2xl hover:shadow-ink-dark/20 w-full max-w-sm sm:max-w-none sm:w-auto">
                             <!-- Background color reveal on hover -->
                             <div class="absolute inset-0 bg-accent translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
                             <span class="relative z-10 font-mono font-bold text-xs sm:text-sm md:text-base break-all">contact@abdulrahaman.me</span>
@@ -785,18 +785,14 @@
                         <div class="corner-marks bg-[#0B0F14]/85 border border-slate-700/80 rounded-xl p-5 backdrop-blur-sm">
                             <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-slate-400 pb-3 mb-3 border-b border-slate-800">
                             </div>
-                            <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="grid grid-cols-2 gap-3 text-center">
                                 <div>
                                     <div class="font-mono text-2xl sm:text-3xl font-bold text-white leading-none">300</div>
-                                    <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-1.5">Studies</div>
+                                    <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-1.5">Projects</div>
                                 </div>
-                                <div class="border-x border-slate-800">
-                                    <div class="font-mono text-2xl sm:text-3xl font-bold text-teal-400 leading-none">05</div>
+                                <div class="border-l border-slate-800">
+                                    <div class="font-mono text-2xl sm:text-3xl font-bold text-teal-400 leading-none">5</div>
                                     <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-1.5">Domains</div>
-                                </div>
-                                <div>
-                                    <div class="font-mono text-2xl sm:text-3xl font-bold text-white leading-none" id="archive-match-count">300</div>
-                                    <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-1.5">In View</div>
                                 </div>
                             </div>
                         </div>
@@ -1069,7 +1065,7 @@
                         Next →
                     </button>
                 </div>
-                <a id="modal-discuss-btn" href="mailto:abdulrahaman.freelance@gmail.com" class="px-5 py-2.5 rounded-lg bg-ink-dark hover:bg-accent text-white text-xs sm:text-sm font-semibold text-center transition-colors">
+                <a id="modal-discuss-btn" href="mailto:contact@abdulrahaman.me" class="px-5 py-2.5 rounded-lg bg-ink-dark hover:bg-accent text-white text-xs sm:text-sm font-semibold text-center transition-colors">
                     Inquire About This Project
                 </a>
             </div>
@@ -1411,7 +1407,6 @@
             const viewGridBtn = document.getElementById('view-grid-btn');
             const viewListBtn = document.getElementById('view-list-btn');
             const resultsSummary = document.getElementById('results-summary');
-            const archiveMatchCount = document.getElementById('archive-match-count');
             const resetFiltersBtn = document.getElementById('reset-filters-btn');
             const emptyResetBtn = document.getElementById('empty-reset-btn');
             const toolbarEl = document.getElementById('projects-toolbar');
@@ -1563,7 +1558,6 @@
                 const isFiltered = activeDomain !== 'All Projects' || activeTool !== 'all' || q.length > 0;
                 resetFiltersBtn.classList.toggle('hidden', !isFiltered);
                 clearSearchBtn.classList.toggle('hidden', q.length === 0);
-                archiveMatchCount.textContent = filteredProjects.length;
                 syncInteractiveGraphics();
                 renderProjects();
             }
@@ -1726,9 +1720,8 @@
                 modalWorkflow.textContent = p.workflow;
                 const subject = encodeURIComponent(`Project Inquiry: PROJECT-${p.roman} — ${p.title}`);
                 const body = encodeURIComponent(`Hi Abdul Rahaman,\n\nI'd like to discuss a project related to:\nPROJECT-${p.roman}: ${p.title}\nSimulation Tools: ${p.tools}\n\nBest regards,`);
-                const mailtoUrl = `mailto:abdulrahaman.freelance@gmail.com?subject=${subject}&body=${body}`;
+                const mailtoUrl = `mailto:contact@abdulrahaman.me?subject=${subject}&body=${body}`;
                 modalDiscussBtn.href = mailtoUrl;
-                modalDiscussBtn.onclick = () => { window.location.href = mailtoUrl; };
                 modalPrevBtn.disabled = idx === 0;
                 modalNextBtn.disabled = idx === filteredProjects.length - 1;
                 modalPrevBtn.classList.toggle('opacity-40', modalPrevBtn.disabled);
