@@ -941,7 +941,7 @@
                         <text x="60" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#121416">60×5</text>
                         <text x="60" y="71" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748B">EQUAL SPLIT</text>
                     </svg>
-                    <div class="font-mono text-[10px] text-ink-light leading-tight">20% per domain<br>300 total studies</div>
+                    <div class="font-mono text-[10px] text-ink-light leading-tight">20% per domain<br>300 total projects</div>
                 </div>
             </div>
             <!-- Controls Bar: Tabs + Search + Tool Dropdown + View Mode -->
@@ -1718,7 +1718,7 @@
                 modalSchematic.innerHTML = plate.svg;
                 modalDesc.textContent = p.desc;
                 modalWorkflow.textContent = p.workflow;
-                const subject = encodeURIComponent(`Project Inquiry: PROJECT-${p.roman} — ${p.title}`);
+                const subject = encodeURIComponent(`PROJECT INQUIRY`);
                 const body = encodeURIComponent(`Hi Abdul Rahaman,\n\nI'd like to discuss a project related to:\nPROJECT-${p.roman}: ${p.title}\nSimulation Tools: ${p.tools}\n\nBest regards,`);
                 const mailtoUrl = `mailto:contact@abdulrahaman.me?subject=${subject}&body=${body}`;
                 modalDiscussBtn.href = mailtoUrl;
