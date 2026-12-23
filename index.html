@@ -1719,7 +1719,7 @@
                 modalDesc.textContent = p.desc;
                 modalWorkflow.textContent = p.workflow;
                 const subject = encodeURIComponent(`PROJECT INQUIRY`);
-                const body = encodeURIComponent(`Hi Abdul Rahaman,\n\nI'd like to discuss a project related to:\nPROJECT-${p.roman}: ${p.title}\nSimulation Tools: ${p.tools}\n\nBest regards,`);
+                const body = encodeURIComponent(`Hi Abdul Rahaman,\n\nI'd like to discuss a project related to \nPROJECT-${p.roman}: ${p.title}\nSimulation Tools: ${p.tools}\n\nBest regards,`);
                 const mailtoUrl = `mailto:contact@abdulrahaman.me?subject=${subject}&body=${body}`;
                 modalDiscussBtn.href = mailtoUrl;
                 modalPrevBtn.disabled = idx === 0;
